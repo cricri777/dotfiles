@@ -32,6 +32,8 @@ link claude/keybindings.json .claude/keybindings.json
 link claude/AGENTS.md .claude/AGENTS.md
 link claude/CLAUDE.md .claude/CLAUDE.md
 link claude/hooks/cricri-guard.sh .claude/hooks/cricri-guard.sh
+link antigravity/hooks.json .gemini/config/hooks.json
+link antigravity/hooks/cricri-guard.sh .gemini/config/hooks/cricri-guard.sh
 for skill in "$repo"/claude/skills/*/; do
   link "claude/skills/$(basename "$skill")" ".claude/skills/$(basename "$skill")"
 done
