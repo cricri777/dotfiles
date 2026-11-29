@@ -7,15 +7,15 @@ disable-model-invocation: true
 
 # cricri-ui-prototype
 
-Task: $ARGUMENTS
+The task is the text the user gave after the skill name.
 
 The first word of the task is the command. Stop and print this usage when it is missing or unknown.
 
 ## Locate the tools
 
 ```bash
-SKILL_DIR="$(readlink -f ~/.claude/skills/cricri-ui-prototype)"
-PB="$(cd "$SKILL_DIR/../../.." && pwd)/playbooks/cb-lab-prototypes"
+SKILL_DIR="$(readlink -f <folder of this SKILL.md>)"
+PB="$(cd "$SKILL_DIR/../.." && pwd)/playbooks/cb-lab-prototypes"
 SHOOT="$SKILL_DIR/scripts/shoot.sh"
 ```
 
@@ -51,7 +51,7 @@ Fill the placeholders of the templates with `sed` or a small script: `__LANG__`,
 
 1. Stop if `<project-dir>` exists and is not empty, or if its name is invalid. Create it and run `git init -b main`.
 2. Read each reference.
-   - For a URL, fetch the page with the web-fetch agent and run `$SHOOT <url> <project-dir>/references/<name>`.
+   - For a URL, fetch the page and run `$SHOOT <url> <project-dir>/references/<name>`.
    - For a PNG file, read the image and copy it into `references/`.
 3. Write `brief.md`: per reference, the colors, fonts, layout, tone and what to borrow. Ask the user for the business name, the pages, the copy language and the goal of the site when the arguments do not give them.
 4. Build 3 variants of the home page. Each takes a clearly different direction, such as layout, density, color and type. Write the direction of each in `brief.md`. Use real, specific copy, a visible call to action, and responsive classes for 375, 768 and 1440 px.

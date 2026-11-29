@@ -34,8 +34,10 @@ link claude/CLAUDE.md .claude/CLAUDE.md
 link claude/hooks/cricri-guard.sh .claude/hooks/cricri-guard.sh
 link antigravity/hooks.json .gemini/config/hooks.json
 link antigravity/hooks/cricri-guard.sh .gemini/config/hooks/cricri-guard.sh
-for skill in "$repo"/claude/skills/*/; do
-  link "claude/skills/$(basename "$skill")" ".claude/skills/$(basename "$skill")"
+for skill in "$repo"/skills/*/; do
+  name="$(basename "$skill")"
+  link "skills/$name" ".claude/skills/$name"
+  link "skills/$name" ".gemini/config/skills/$name"
 done
 
 # Source the shared aliases from ~/.bashrc once. Re-running does not add the line twice.

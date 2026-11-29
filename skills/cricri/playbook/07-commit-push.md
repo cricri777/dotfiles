@@ -1,7 +1,7 @@
 # Commit and push
 
 - Stage only the files this task changed.
-- Write the commit message following 06-unslop.md, and end it with the session's Co-Authored-By line.
+- Write the commit message following 06-unslop.md, and end it with the session's attribution line when the agent gives one.
 - Run `git fetch origin && git rebase origin/main`.
 - If the rebase stops on a conflict, resolve it:
   - Read both sides and the commits that touched the file (`git log origin/main -- <file>`).
@@ -13,6 +13,6 @@
 - If the push is rejected because `main` moved, fetch, rebase, resolve and verify again. After 3 rejections, interactive mode stops and asks. Auto mode uses the fallback.
 - If the repo has CI, run `gh run watch` on the triggered run. If it is red, fix forward through 03-verify.md, or run `git revert`, push, and report.
 - Never force-push.
-- The guard hook scans the whole Bash command for the words `git push` and flag-like tokens, so keep those words out of echo labels and inline scripts.
+- The guard hook scans the whole shell command for the words `git push` and flag-like tokens, so keep those words out of echo labels and inline scripts.
 - Fallback: push `HEAD:cricri/<slug>`, leave `main` untouched, and explain in the report. Auto mode uses this when verification still fails after the budget.
-- Call `ExitWorktree` when done.
+- Leave and remove the worktree when done.

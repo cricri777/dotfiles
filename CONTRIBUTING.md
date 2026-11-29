@@ -4,7 +4,7 @@
 
 1. Create a branch from `main`: `git checkout -b <short-description>`.
 2. Make your change in this repo, not in `~/.config`. The symlinks make the edits show up there.
-3. Run `scripts/verify.sh`. It checks shell syntax, JSON validity and shellcheck. CI runs it on every push.
+3. Run `scripts/verify.sh`. It checks shell syntax, JSON validity, shellcheck and the frontmatter of each skill. CI runs it on every push.
 4. Commit with a short message that says what changed and why.
 5. Push the branch and open a pull request into `main`.
 
@@ -15,6 +15,7 @@
 - Commit `nvim/lazy-lock.json` after plugin updates so every laptop gets the same versions.
 - Keep any platform-specific setting out of the shared config, or guard it in the config itself.
 - To add a tool, create a folder for it at the root and add a line to `install.sh`.
+- Claude Code and Antigravity both load `skills/`, so a skill names the action, such as "ask the user", and never the tool of one agent.
 - Follow `.editorconfig` (LF line endings, 2-space indentation, final newline).
 - Update the matching page in `docs/` when you change behaviour or keybindings.
 

@@ -20,15 +20,15 @@ chromium --version
 ## For each project
 
 1. Collect the client's example sites and PNG screenshots. Pick a folder outside any git repo, for example `~/prototypes/acme`. The folder name is the project name, in lowercase letters, digits and hyphens.
-2. In Claude Code, run:
+2. In Claude Code or `agy`, run:
 
    ```
    /cricri-ui-prototype new ~/prototypes/acme https://example-1.com https://example-2.com ~/Downloads/inspiration.png
    ```
 
-   Claude asks for the business name, pages and language if they are missing. It builds `brief.md`, 3 variants and a gallery, and checks screenshots at 375, 768 and 1440 px.
+   The agent asks for the business name, pages and language if they are missing. It builds `brief.md`, 3 variants and a gallery, and checks screenshots at 375, 768 and 1440 px.
 3. Open `~/prototypes/acme/index.html` in a browser to look at the 3 variants yourself.
-4. Answer yes when Claude asks to deploy. It prints a client link, a login and a password.
+4. Answer yes when the agent asks to deploy. It prints a client link, a login and a password.
 5. Open the link from a device signed in to your tailnet. cb-lab is not shared outside it, so the client reviews on your device, or you add their device to your own tailnet.
 6. Give the reviewer a message like this, translated to their language:
 
@@ -48,8 +48,8 @@ chromium --version
    /cricri-ui-prototype iterate ~/prototypes/acme
    ```
 
-   Claude reads the comments and writes `feedback/round-N.md` with the preferred variant and one line per comment. Read it and approve it, or tell Claude what to change.
-3. Claude builds 3 new variants from the preferred one, shoots and checks them, tags `round-N`, deploys, and replies to every comment. The client sees the replies and statuses in the Review panel.
+   The agent reads the comments and writes `feedback/round-N.md` with the preferred variant and one line per comment. Read it and approve it, or tell the agent what to change.
+3. The agent builds 3 new variants from the preferred one, shoots and checks them, tags `round-N`, deploys, and replies to every comment. The client sees the replies and statuses in the Review panel.
 4. Tell the client the new round is ready. They reuse the same link, login and password.
 
 ## When the client approves
@@ -58,7 +58,7 @@ chromium --version
 /cricri-ui-prototype handoff ~/prototypes/acme b
 ```
 
-Claude keeps variant B, writes `handoff.md` for the developer, tags `approved` and deploys. The developer gets the code with:
+The agent keeps variant B, writes `handoff.md` for the developer, tags `approved` and deploys. The developer gets the code with:
 
 ```bash
 git clone cb-lab:git/prototypes/acme.git
@@ -93,6 +93,6 @@ git clone cb-lab:git/prototypes/acme.git
 
 - One password per project, shared by everyone at that client.
 - Everyone at the client comments as `Client`, and sees every client comment.
-- Screenshots cover the first 1200 px of each page. Claude also reads the HTML for the rest.
+- Screenshots cover the first 1200 px of each page. The agent also reads the HTML for the rest.
 - Tailwind and annotate.js load from the jsDelivr CDN, so the prototype needs internet. This is fine for prototypes and not for the final site.
 - Restarting the comment server, which happens when a project is added or cleaned up, ends active comment sessions. The next page load starts a new one from the invite stored in the browser.
