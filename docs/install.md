@@ -98,3 +98,5 @@ Each public repo of mine has the ruleset `protect-main` on its default branch: n
 | `claude/hooks/cricri-guard.sh` | `~/.claude/hooks/cricri-guard.sh`, blocks force pushes and pushes that fail `scripts/verify.sh` |
 | `claude/skills/<name>/` | `~/.claude/skills/<name>`, for example `/cricri [--auto] <task>` and `/cricri-ui-prototype`, see [ui-prototype.md](ui-prototype.md) |
 | `claude/settings.shared.json` | Merged into `~/.claude/settings.json` with `jq` |
+| `antigravity/hooks.json` | `~/.gemini/config/hooks.json` |
+| `antigravity/hooks/cricri-guard.sh` | `~/.gemini/config/hooks/cricri-guard.sh`, runs the same guard for Antigravity (`agy`) |
