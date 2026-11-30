@@ -6,10 +6,10 @@ Install the tools first:
 
 ```bash
 # Arch / Omarchy
-sudo pacman -S neovim lazygit git jq
+sudo pacman -S neovim lazygit git git-delta jq
 
 # Debian / Ubuntu / WSL (lazygit may be outdated in apt; see https://github.com/jesseduffield/lazygit#installation)
-sudo apt install neovim git jq
+sudo apt install neovim git git-delta jq
 ```
 
 - Herdr: see https://herdr.dev.
