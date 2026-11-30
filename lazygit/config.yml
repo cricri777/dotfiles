@@ -1,16 +1,3 @@
 # Needs a Nerd Font in the terminal.
 gui:
   nerdFontsVersion: "3"
-# Side-by-side diffs need delta and lazygit 0.66 or later.
-git:
-  diffRenderers:
-    # Plain git colors, with no syntax highlighting or boxes.
-    - command: >-
-        delta --{{colorScheme}} --paging=never --side-by-side
-        --syntax-theme=none
-        --file-decoration-style=none
-        --hunk-header-decoration-style=none
-        --line-numbers-left-format='{nm:>4} '
-        --line-numbers-right-format='│{np:>4} '
-        --minus-style=red --minus-non-emph-style=red --minus-emph-style='red bold ul'
-        --plus-style=green --plus-non-emph-style=green --plus-emph-style='green bold ul'
