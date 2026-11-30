@@ -1,3 +1,7 @@
 # Needs a Nerd Font in the terminal.
 gui:
   nerdFontsVersion: "3"
+# Side-by-side diffs need delta and lazygit 0.66 or later.
+git:
+  diffRenderers:
+    - command: delta --{{colorScheme}} --paging=never --side-by-side
