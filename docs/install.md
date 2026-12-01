@@ -95,7 +95,7 @@ Each public repo of mine has the ruleset `protect-main` on its default branch: n
 | `shell/aliases.sh` | `~/.config/shell/aliases.sh`, sourced once from `~/.bashrc` |
 | `claude/keybindings.json` | `~/.claude/keybindings.json` |
 | `claude/AGENTS.md`, `claude/CLAUDE.md` | `~/.claude/AGENTS.md`, `~/.claude/CLAUDE.md` |
-| `claude/hooks/cricri-guard.sh` | `~/.claude/hooks/cricri-guard.sh`, blocks force pushes and pushes that fail `scripts/verify.sh` |
+| `claude/hooks/cricri-guard.sh` | `~/.claude/hooks/cricri-guard.sh`, blocks force pushes, remote ref deletions, pushes combined with other commands, and pushes that fail the pushed repo's `scripts/verify.sh` |
 | `skills/<name>/` | `~/.claude/skills/<name>` and `~/.gemini/config/skills/<name>`, for example `/cricri [--auto] <task>` and `/cricri-ui-prototype`, see [ui-prototype.md](ui-prototype.md) |
 | `claude/settings.shared.json` | Merged into `~/.claude/settings.json` with `jq` |
 | `antigravity/hooks.json` | `~/.gemini/config/hooks.json` |
