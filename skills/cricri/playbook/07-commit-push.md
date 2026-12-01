@@ -2,17 +2,20 @@
 
 - Stage only the files this task changed.
 - Write the commit message following 06-unslop.md, and end it with the session's attribution line when the agent gives one.
-- Run `git fetch origin && git rebase origin/main`.
+- Run `git fetch origin && git rebase origin/main`. If the task is already on a pushed PR or `cricri/<slug>` branch, run `git merge origin/main` instead, because a rebase would need a force push. Resolve merge conflicts with the same rules, using `git commit` to finish or `git merge --abort` to stop.
 - If the rebase stops on a conflict, resolve it:
   - Read both sides and the commits that touched the file (`git log origin/main -- <file>`).
   - Keep the intent of both sides. Never drop a change from `main` to make yours fit.
   - Remove every conflict marker, `git add` the file, `git rebase --continue`.
   - If the intent of a side is unclear, interactive mode stops and asks. Auto mode runs `git rebase --abort` and uses the fallback.
-- If the rebase brought new commits, rerun 03-verify.md.
-- Run `git push origin HEAD:main`. The guard hook reruns the repo verify entry point.
+- If the rebase or merge brought new commits, rerun 03-verify.md.
+- Deliver as the plan's Delivery section says. The guard hook reruns `scripts/verify.sh` on every push.
+  - Push to `main`: run `git push origin HEAD:main`.
+  - PR: push to the task branch, named as the repo docs ask or `cricri/<slug>`. Open the PR the first time, following the repo's template and 06-unslop.md. When `origin` is not on GitHub, report the branch instead. Never merge the PR.
+  - Auto with pending Human checks: never push to `main`. For a push to `main`, push `HEAD:cricri/<slug>` instead. For a PR, start its body with an "Unverified" section that lists the checks. When the human reports that they pass, use the push to `main` above or remove that section.
 - If the push is rejected because `main` moved, fetch, rebase, resolve and verify again. After 3 rejections, interactive mode stops and asks. Auto mode uses the fallback.
-- If the repo has CI, run `gh run watch` on the triggered run. If it is red, fix forward through 03-verify.md, or run `git revert`, push, and report.
+- If the repo has CI, run `gh run watch` on the triggered run. For a PR, run `gh pr checks --watch`. If it is red, fix forward through 03-verify.md. On `main`, you can instead run `git revert`, push, and report.
 - Never force-push.
 - The guard hook accepts only `git push ...` or `git -C <absolute path> push ...` as the whole command. It also matches `git push` inside text, so write commit messages and PR bodies that mention it to a file.
 - Fallback: push `HEAD:cricri/<slug>`, leave `main` untouched, and explain in the report. Auto mode uses this when verification still fails after the budget.
-- Leave and remove the worktree when done.
+- If the guard hook blocks the fallback push because `scripts/verify.sh` fails, keep the commit in the worktree and report its path.

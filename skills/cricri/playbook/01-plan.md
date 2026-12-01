@@ -66,6 +66,8 @@ Write these files in the worktree, so they ship with the change. Create them onl
 - Add a Decisions section with every answer from the grill that is not in the glossary or an ADR. Keep the exact values, orderings and negative requirements the human gave.
 - List the glossary terms and ADRs written during the grill.
 - Add a Verification section. It lists the exact commands, the end-to-end scenario that proves the change works, the tests to add or update, and the doc updates.
+- In the Verification section, list as Human checks every check only the human can run, such as one that needs their login, account or device. Write "None" when there are none.
+- Add a Delivery section. Choose a PR when the repo docs require one, otherwise a push to `main`.
 - If the repo has no `scripts/verify.sh` or equivalent single entry point, the plan adds one and documents it in `CLAUDE.md` or `CONTRIBUTING.md`. If the repo has no CI workflow, the plan also adds one that runs the entry point on push to `main`. Skip the workflow when `origin` is not on GitHub, and say so in the plan.
 - Enter plan mode, write the plan, then exit plan mode to ask for approval. Loop on feedback until the human approves. Approval counts as the request for the listed tests.
 - Both modes: the human always reviews and approves the plan. Never skip this step, even with `--auto`.
