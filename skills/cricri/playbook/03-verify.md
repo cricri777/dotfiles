@@ -7,5 +7,7 @@ This step blocks everything after it.
 - Re-read the full diff. Check correctness, edge cases, clarity, debug leftovers and comments.
 - On failure, fix and rerun from the top.
 - Report real command output, never a summary of what you expect.
-- Interactive: if something cannot be verified, stop and ask.
+- If you find another check only the human can run, add it to the Human checks.
+- Interactive: ask the human to run the Human checks and wait for the results. If anything else cannot be verified, stop and ask.
+- Auto: leave the Human checks pending and run every other check. 07-commit-push.md delivers pending checks outside `main`.
 - Auto: after 5 failed rounds, go to the fallback in 07-commit-push.md.
