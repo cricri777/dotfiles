@@ -22,7 +22,7 @@ git clone https://github.com/cricri777/dotfiles.git ~/git/perso/dotfiles
 ~/git/perso/dotfiles/install.sh
 ```
 
-The script symlinks each config into `~/.config` (Claude Code keybindings go to `~/.claude`, and the shared voice and hooks settings are merged into `~/.claude/settings.json`). Existing files are moved to `~/.config-backup-<timestamp>` first, so re-running it is safe.
+The script symlinks each config into `~/.config` (Claude Code keybindings go to `~/.claude`, and the shared permission mode, voice and hooks settings are merged into `~/.claude/settings.json`). Existing files are moved to `~/.config-backup-<timestamp>` first, so re-running it is safe.
 
 It also adds one line to `~/.bashrc` that sources the shared aliases (`n` = nvim, `lg` = lazygit). Running the script again does not add the line twice.
 
