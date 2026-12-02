@@ -27,6 +27,7 @@ link nvim .config/nvim
 link lazygit .config/lazygit
 # Herdr keeps runtime files (sockets, logs, sessions) in its config dir, so link only the config file.
 link herdr/config.toml .config/herdr/config.toml
+link herdr/launch.sh .local/bin/launch
 link shell/aliases.sh .config/shell/aliases.sh
 link claude/keybindings.json .claude/keybindings.json
 link claude/AGENTS.md .claude/AGENTS.md

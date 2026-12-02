@@ -49,6 +49,64 @@ After editing the config, reload it:
 herdr server reload-config
 ```
 
+## Open and reach Herdr
+
+| Task | Command or key |
+| --- | --- |
+| Start Herdr, or attach to the running session | `herdr` |
+| Detach and leave everything running | `prefix+d` |
+| Check the background server | `herdr status server` |
+| Attach to a named session | `herdr --session <name>` |
+| Attach to a remote machine | `herdr --remote <machine>` |
+| Next or previous workspace | `alt+down`, `alt+up` |
+| Next or previous tab | `alt+right`, `alt+left` |
+| Move between panes | `ctrl+alt+<arrow>` |
+| Zoom the focused pane | `prefix+z` |
+
+The prefix is `ctrl+b`. Sessions keep running after you detach or close the terminal, and the sidebar shows which agent is working, blocked or done.
+
+## Launch Claude prompts in a workspace
+
+`install.sh` links [`herdr/launch.sh`](../herdr/launch.sh) to `~/.local/bin/launch`, so `~/.local/bin` must be on your `PATH`. Each `-p` opens one pane in a single new workspace and runs `claude` with that prompt, so a prompt that starts with a skill name runs the skill.
+
+```bash
+launch -n prospection \
+  -p "/my-skill process company A" \
+  -p "/other-skill process company B" \
+  -p "a prompt without a skill"
+```
+
+To run the same skill on many items, put one prompt per line in a file and pass it with `-f`. Empty lines are skipped, and `-f` can be mixed with `-p`.
+
+```bash
+cat > prompts.txt <<'EOF'
+/my-skill process company A
+/my-skill process company B
+/my-skill process company C
+EOF
+
+launch -n prospection -f prompts.txt
+```
+
+`launch` also reads prompts from stdin, one per line, when stdin is a pipe. This runs the same skill on each line of a file:
+
+```bash
+sed 's|^|/my-skill process |' companies.txt | launch -n prospection
+```
+
+| Option | Meaning |
+| --- | --- |
+| `-p <prompt>` | Prompt for one pane, repeatable |
+| `-f <file>` | Read one prompt per line, `-f -` reads stdin |
+| `-n <name>` | Workspace label, `launch-<time>` by default |
+| `-d <dir>` | Working directory, the current one by default |
+
+- **Running server.** The script creates the workspace in it. Run `herdr` in any terminal to see it.
+- **No server.** The script starts `herdr server` in the background, logs to `~/.local/state/herdr/server.log`, then attaches with `herdr` when run from a terminal.
+- **Many prompts.** Panes alternate between right and down splits, which stays readable up to about 6 panes. Run `launch` once per group for more.
+- **Slow shell.** Set `LAUNCH_PANE_DELAY` (seconds, default 1) when a command is typed before the shell of a new pane is ready.
+- **Prompt files.** Each prompt is saved under `~/.local/state/herdr-launch/<timestamp>/`.
+
 ## Troubleshooting
 
 - **The key does nothing.** The plugin records focus changes, so it has no history until you have switched tabs or workspaces at least once since installing. Switch once, then try again.
