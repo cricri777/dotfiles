@@ -92,6 +92,7 @@ Each public repo of mine has the ruleset `protect-main` on its default branch: n
 | `lazygit/` | `~/.config/lazygit` |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `herdr/plugins.txt` | Herdr plugins to install (not linked) |
+| `herdr/launch.sh` | `~/.local/bin/launch`, opens a Herdr workspace with a Claude pane per prompt, see [herdr.md](herdr.md#launch-claude-prompts-in-a-workspace) |
 | `shell/aliases.sh` | `~/.config/shell/aliases.sh`, sourced once from `~/.bashrc` |
 | `claude/keybindings.json` | `~/.claude/keybindings.json` |
 | `claude/AGENTS.md`, `claude/CLAUDE.md` | `~/.claude/AGENTS.md`, `~/.claude/CLAUDE.md` |
