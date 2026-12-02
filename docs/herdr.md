@@ -76,6 +76,18 @@ launch -n prospection \
   -p "a prompt without a skill"
 ```
 
+To run the same skill on many items, put one prompt per line in a file and pass it with `-f`. Empty lines are skipped, and `-f` can be mixed with `-p`.
+
+```bash
+cat > prompts.txt <<'EOF'
+/my-skill process company A
+/my-skill process company B
+/my-skill process company C
+EOF
+
+launch -n prospection -f prompts.txt
+```
+
 | Option | Meaning |
 | --- | --- |
 | `-p <prompt>` | Prompt for one pane, repeatable |
