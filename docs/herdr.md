@@ -88,10 +88,16 @@ EOF
 launch -n prospection -f prompts.txt
 ```
 
+`launch` also reads prompts from stdin, one per line, when stdin is a pipe. This runs the same skill on each line of a file:
+
+```bash
+sed 's|^|/my-skill process |' companies.txt | launch -n prospection
+```
+
 | Option | Meaning |
 | --- | --- |
 | `-p <prompt>` | Prompt for one pane, repeatable |
-| `-f <file>` | Read one prompt per line, added after the `-p` prompts |
+| `-f <file>` | Read one prompt per line, `-f -` reads stdin |
 | `-n <name>` | Workspace label, `launch-<time>` by default |
 | `-d <dir>` | Working directory, the current one by default |
 

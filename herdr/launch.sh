@@ -3,8 +3,16 @@
 set -euo pipefail
 
 usage() {
-  echo 'usage: launch [-n name] [-d dir] [-f file] -p prompt [-p prompt ...]' >&2
+  echo 'usage: launch [-n name] [-d dir] [-f file] [-p prompt ...] (prompts also read from a piped stdin)' >&2
   exit 2
+}
+
+# Add one prompt per non-empty line of stdin.
+read_prompts() {
+  while IFS= read -r line || [ -n "$line" ]; do
+    [ -n "$line" ] && prompts+=("$line")
+  done
+  return 0
 }
 
 name="launch-$(date +%H%M%S)"
@@ -17,11 +25,12 @@ while [ $# -gt 0 ]; do
     -n) [ $# -ge 2 ] || usage; name="$2"; shift 2 ;;
     -d) [ $# -ge 2 ] || usage; cwd="$2"; shift 2 ;;
     -f) [ $# -ge 2 ] || usage
-        while IFS= read -r line; do [ -n "$line" ] && prompts+=("$line"); done < "$2"
+        if [ "$2" = - ]; then read_prompts; else read_prompts < "$2"; fi
         shift 2 ;;
     *) usage ;;
   esac
 done
+[ -t 0 ] || read_prompts
 [ ${#prompts[@]} -gt 0 ] || usage
 
 for cmd in herdr jq; do
@@ -63,6 +72,7 @@ done
 
 echo "workspace '$name': ${#prompts[@]} panes"
 if [ "$started" -eq 1 ]; then
-  if [ -t 1 ]; then exec herdr; fi
+  # Stdin may have been a pipe, so attach through the terminal itself.
+  if [ -t 1 ] && { : </dev/tty; } 2>/dev/null; then exec herdr </dev/tty; fi
   echo "started a herdr server, run herdr to attach"
 fi
