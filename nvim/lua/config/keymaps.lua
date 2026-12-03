@@ -21,13 +21,11 @@ vim.schedule(function()
   end, { desc = "Fuzzy Grep (fff)" })
 end)
 
--- Alt+M: expand NeoTree to take the whole screen, or restore its original width.
--- It never closes the tree (use <leader>e for that). If NeoTree is hidden, it is shown first.
-local neotree_expanded = false
-local neotree_base_width = nil
+-- Alt+M cycles NeoTree: show -> expand to the whole screen -> close.
+local neotree_base_width = 40
 
 local function neotree_win()
-  for _, win in ipairs(vim.api.nvim_list_wins()) do
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
     if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "neo-tree" then
       return win
     end
@@ -38,19 +36,15 @@ vim.keymap.set("n", "<M-m>", function()
   local win = neotree_win()
   if not win then
     vim.cmd("Neotree show")
-    neotree_expanded = false
-    return
-  end
-
-  if neotree_expanded then
-    vim.api.nvim_win_set_width(win, neotree_base_width or 40)
-    neotree_expanded = false
+  elseif vim.api.nvim_win_get_width(win) > vim.o.columns * 0.9 then
+    -- Restore the width first so NeoTree does not reopen full screen.
+    vim.api.nvim_win_set_width(win, neotree_base_width)
+    vim.cmd("Neotree close")
   else
     neotree_base_width = vim.api.nvim_win_get_width(win)
     vim.api.nvim_win_set_width(win, vim.o.columns)
-    neotree_expanded = true
   end
-end, { desc = "Toggle NeoTree width (expand / restore)" })
+end, { desc = "NeoTree: show -> expand -> close" })
 
 -- Terminal mode: a quick double <Esc> is the way to go from insert to normal mode.
 -- The default <C-\><C-n> is disabled (mapped to <Nop>) so it no longer works.
