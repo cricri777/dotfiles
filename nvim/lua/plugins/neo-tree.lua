@@ -1,6 +1,8 @@
 return {
   "nvim-neo-tree/neo-tree.nvim",
   opts = {
+    -- Git is handled in lazygit.
+    enable_git_status = false,
     window = {
       mappings = {
         ["y"] = {

@@ -36,6 +36,12 @@ end
 
 local function set_width(win, ratio)
   vim.api.nvim_win_set_width(win, math.floor(vim.o.columns * ratio))
+  -- Redraw now instead of waiting for neo-tree's 500ms resize timer.
+  local state = require("neo-tree.sources.manager").get_state_for_window(win)
+  if state then
+    state.win_width = require("neo-tree.utils").get_inner_win_width(win)
+    require("neo-tree.ui.renderer").redraw(state)
+  end
 end
 
 vim.keymap.set("n", "<M-m>", function()
@@ -46,7 +52,7 @@ vim.keymap.set("n", "<M-m>", function()
 
   if not win then
     vim.cmd("Neotree focus")
-    set_width(0, NEOTREE_WIDTH_RATIO)
+    set_width(vim.api.nvim_get_current_win(), NEOTREE_WIDTH_RATIO)
   elseif vim.api.nvim_win_get_width(win) < vim.o.columns * 0.5 then
     vim.api.nvim_set_current_win(win)
     set_width(win, NEOTREE_BIG_WIDTH_RATIO)
