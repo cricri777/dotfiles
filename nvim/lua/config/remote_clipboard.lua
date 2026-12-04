@@ -1,5 +1,5 @@
 -- Copies reach the local Wayland clipboard and attached terminals. Reads use
--- Wayland or tmux's buffer, falling back to this Neovim's last copy. Never query
+-- Wayland, tmux's buffer or win32yank, else this Neovim's last copy. Never query
 -- the terminal with OSC 52: support for writes does not imply permission to read,
 -- and an unanswered query blocks ordinary paste for ten seconds. To insert new
 -- text from the host when no readable clipboard exists, use terminal paste.
@@ -44,7 +44,12 @@ function M.setup()
   local in_ssh = vim.env.SSH_TTY ~= nil or vim.env.SSH_CONNECTION ~= nil
   local in_herdr = vim.env.HERDR_PANE_ID ~= nil or ancestor_process_named("herdr")
 
-  if not (in_tmux or in_ssh or in_herdr) then
+  -- Over SSH, the remote Windows clipboard is unrelated to the user's.
+  local has_win32yank = not in_ssh and vim.fn.executable("win32yank.exe") == 1
+  -- In WSL, OSC 52 copies avoid the slow start of a Windows process.
+  local in_wezterm = has_win32yank and vim.env.TERM_PROGRAM == "WezTerm"
+
+  if not (in_tmux or in_ssh or in_herdr or in_wezterm) then
     return
   end
 
@@ -124,6 +129,8 @@ function M.setup()
         if register == "*" then
           cmd[#cmd + 1] = "--primary"
         end
+      elseif has_win32yank then
+        cmd = { "win32yank.exe", "-o", "--lf" }
       end
 
       if cmd then
