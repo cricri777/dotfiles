@@ -21,8 +21,10 @@ vim.schedule(function()
   end, { desc = "Fuzzy Grep (fff)" })
 end)
 
--- Alt+M cycles NeoTree: show -> expand to the whole screen -> close.
-local neotree_base_width = 40
+-- Alt+M cycles NeoTree: open at 15% -> expand to 95% (both focused) -> close and go back to the previous window.
+local NEOTREE_WIDTH_RATIO = 0.15
+local NEOTREE_BIG_WIDTH_RATIO = 0.95
+local neotree_prev_win
 
 local function neotree_win()
   for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
@@ -32,19 +34,29 @@ local function neotree_win()
   end
 end
 
+local function set_width(win, ratio)
+  vim.api.nvim_win_set_width(win, math.floor(vim.o.columns * ratio))
+end
+
 vim.keymap.set("n", "<M-m>", function()
   local win = neotree_win()
-  if not win then
-    vim.cmd("Neotree show")
-  elseif vim.api.nvim_win_get_width(win) > vim.o.columns * 0.9 then
-    -- Restore the width first so NeoTree does not reopen full screen.
-    vim.api.nvim_win_set_width(win, neotree_base_width)
-    vim.cmd("Neotree close")
-  else
-    neotree_base_width = vim.api.nvim_win_get_width(win)
-    vim.api.nvim_win_set_width(win, vim.o.columns)
+  if vim.api.nvim_get_current_win() ~= win then
+    neotree_prev_win = vim.api.nvim_get_current_win()
   end
-end, { desc = "NeoTree: show -> expand -> close" })
+
+  if not win then
+    vim.cmd("Neotree focus")
+    set_width(0, NEOTREE_WIDTH_RATIO)
+  elseif vim.api.nvim_win_get_width(win) < vim.o.columns * 0.5 then
+    vim.api.nvim_set_current_win(win)
+    set_width(win, NEOTREE_BIG_WIDTH_RATIO)
+  else
+    vim.cmd("Neotree close")
+    if neotree_prev_win and vim.api.nvim_win_is_valid(neotree_prev_win) then
+      vim.api.nvim_set_current_win(neotree_prev_win)
+    end
+  end
+end, { desc = "NeoTree: 15% -> 95% -> close" })
 
 -- Terminal mode: a quick double <Esc> is the way to go from insert to normal mode.
 -- The default <C-\><C-n> is disabled (mapped to <Nop>) so it no longer works.
