@@ -46,9 +46,12 @@ done
 
 # On Omarchy, Neovim follows the system theme through this untracked link, like Omarchy's own config.
 omarchy_theme="$HOME/.local/state/omarchy/current/theme/neovim.lua"
-if [ -f "$omarchy_theme" ]; then
-  ln -sfn "$omarchy_theme" "$repo/nvim/lua/plugins/theme.lua"
-  echo "link    $repo/nvim/lua/plugins/theme.lua -> $omarchy_theme"
+theme_link="$repo/nvim/lua/plugins/theme.lua"
+if [ "$(readlink "$theme_link")" = "$omarchy_theme" ]; then
+  echo "ok      $theme_link"
+elif [ -f "$omarchy_theme" ]; then
+  ln -sfn "$omarchy_theme" "$theme_link"
+  echo "link    $theme_link -> $omarchy_theme"
 fi
 
 # Source the shared aliases once from ~/.bashrc, and from ~/.zshrc when zsh is used (macOS default).
