@@ -29,7 +29,7 @@ The script symlinks each config into `~/.config` (Claude Code keybindings go to 
 
 It also:
 
-- adds one line to `~/.bashrc`, and to `~/.zshrc` when zsh is used, that sources the shared aliases (`n` = nvim, or `nvim .` with no argument; `lg` = lazygit);
+- adds one line to `~/.bashrc`, and to `~/.zshrc` when zsh is used, that sources the shared aliases (`n` = nvim, or `nvim .` with no argument; `lg` = lazygit; `d` = [dotenvx](https://dotenvx.com), installed separately);
 - adds `include.path = ~/.config/git/shared.gitconfig` to the global git config, which keeps the machine's identity and signing key;
 - on Omarchy, links `nvim/lua/plugins/theme.lua` (git-ignored) to the current Omarchy theme so Neovim follows it;
 - installs the herdr plugins listed in [`herdr/plugins.txt`](../herdr/plugins.txt) when herdr is installed (plugins may need `cargo` to build).
@@ -85,7 +85,7 @@ Then add `~/.ssh/github_<repo>_ed25519.pub` at https://github.com/cricri777/<rep
 
 ## Branch rule on every repo
 
-Each public repo of mine has the ruleset `protect-main` on its default branch: no deletion, no force update, signed commits only. To add it to a new repo, run `scripts/protect-repo.sh <repo>`, which is safe to rerun. Private repos need GitHub Pro for rulesets, and forks are left alone.
+Each public repo of mine has the ruleset `protect-main` on its default branch: no deletion, no force update, signed commits only. Merged branches are deleted automatically. To set up both on a new repo, run `scripts/protect-repo.sh <repo>`, which is safe to rerun. Private repos need GitHub Pro for rulesets, and forks are left alone.
 
 ## Layout
 

@@ -4,6 +4,8 @@ set -euo pipefail
 repo="${1:?usage: protect-repo.sh <repo-name>}"
 owner="$(gh api user --jq .login)"
 
+gh api -X PATCH "repos/$owner/$repo" -F delete_branch_on_merge=true --jq '"ok      \(.full_name) deletes merged branches"'
+
 if [ "$(gh api "repos/$owner/$repo/rulesets" --jq '[.[] | select(.name == "protect-main")] | length')" != 0 ]; then
   echo "ok      $owner/$repo already has protect-main"
   exit 0
