@@ -1,5 +1,5 @@
--- Copies reach the local Wayland clipboard and attached terminals. Reads use
--- Wayland, tmux's buffer or win32yank, else this Neovim's last copy. Never query
+-- Copies reach the local Wayland or macOS clipboard and attached terminals. Reads use
+-- Wayland, tmux's buffer, pbpaste or win32yank, else this Neovim's last copy. Never query
 -- the terminal with OSC 52: support for writes does not imply permission to read,
 -- and an unanswered query blocks ordinary paste for ten seconds. To insert new
 -- text from the host when no readable clipboard exists, use terminal paste.
@@ -46,6 +46,7 @@ function M.setup()
 
   -- Over SSH, the remote Windows clipboard is unrelated to the user's.
   local has_win32yank = not in_ssh and vim.fn.executable("win32yank.exe") == 1
+  local has_pbcopy = not in_ssh and vim.fn.executable("pbcopy") == 1 and vim.fn.executable("pbpaste") == 1
   -- In WSL, OSC 52 copies avoid the slow start of a Windows process.
   local in_wezterm = has_win32yank and vim.env.TERM_PROGRAM == "WezTerm"
 
@@ -78,6 +79,8 @@ function M.setup()
           cmd[#cmd + 1] = "--primary"
         end
         vim.fn.system(cmd, lines)
+      elseif has_pbcopy then
+        vim.fn.system({ "pbcopy" }, lines)
       end
 
       if vim.g.omarchy_remote_clipboard_osc52 ~= false then
@@ -111,10 +114,18 @@ function M.setup()
       local cmd
       -- tmux's buffer is shared between Neovim instances on the server. Over
       -- SSH, prefer it to the remote machine's unrelated graphical clipboard.
-      if has_tmux and register == "+" and (in_ssh or not has_wayland)
-        and vim.g.omarchy_remote_clipboard_osc52 ~= false then
-        local buffers = vim.fn.systemlist({ "tmux", "display-message", "-p",
-          "#{buffer_name}\n#{@omarchy-nvim-cleared-buffer}" })
+      if
+        has_tmux
+        and register == "+"
+        and (in_ssh or not has_wayland)
+        and vim.g.omarchy_remote_clipboard_osc52 ~= false
+      then
+        local buffers = vim.fn.systemlist({
+          "tmux",
+          "display-message",
+          "-p",
+          "#{buffer_name}\n#{@omarchy-nvim-cleared-buffer}",
+        })
         if vim.v.shell_error ~= 0 then
           return vim.deepcopy(last_copy[register] or { {}, "v" })
         end
@@ -129,6 +140,8 @@ function M.setup()
         if register == "*" then
           cmd[#cmd + 1] = "--primary"
         end
+      elseif has_pbcopy then
+        cmd = { "pbpaste" }
       elseif has_win32yank then
         cmd = { "win32yank.exe", "-o", "--lf" }
       end

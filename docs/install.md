@@ -10,6 +10,9 @@ sudo pacman -S neovim lazygit git jq
 
 # Debian / Ubuntu / WSL (lazygit may be outdated in apt; see https://github.com/jesseduffield/lazygit#installation)
 sudo apt install neovim git jq
+
+# macOS
+brew install neovim lazygit git jq
 ```
 
 - Herdr: see https://herdr.dev.
@@ -24,22 +27,22 @@ git clone https://github.com/cricri777/dotfiles.git ~/git/perso/dotfiles
 
 The script symlinks each config into `~/.config` (Claude Code keybindings go to `~/.claude`, and the shared permission mode, voice and hooks settings are merged into `~/.claude/settings.json`). Existing files are moved to `~/.config-backup-<timestamp>` first, so re-running it is safe.
 
-It also adds one line to `~/.bashrc` that sources the shared aliases (`n` = nvim, `lg` = lazygit). Running the script again does not add the line twice.
+It also:
 
-Then install the herdr plugins listed in [`herdr/plugins.txt`](../herdr/plugins.txt). Plugins may need `cargo` to build:
+- adds one line to `~/.bashrc`, and to `~/.zshrc` when zsh is used, that sources the shared aliases (`n` = nvim, or `nvim .` with no argument; `lg` = lazygit);
+- adds `include.path = ~/.config/git/shared.gitconfig` to the global git config, which keeps the machine's identity and signing key;
+- on Omarchy, links `nvim/lua/plugins/theme.lua` (git-ignored) to the current Omarchy theme so Neovim follows it;
+- installs the herdr plugins listed in [`herdr/plugins.txt`](../herdr/plugins.txt) when herdr is installed (plugins may need `cargo` to build).
 
-```bash
-grep -v '^#' herdr/plugins.txt | grep -v '^$' | while read -r plugin; do herdr plugin install -y "$plugin"; done
-```
-
-For the Herdr plugin and its keybindings, see [herdr.md](herdr.md).
+Running the script again changes nothing that is already in place. For the Herdr plugin and its keybindings, see [herdr.md](herdr.md).
 
 ## Verify
 
 ```bash
 ls -l ~/.config/nvim ~/.config/lazygit ~/.config/herdr/config.toml   # should point into this repo
 nvim --headless "+Lazy! sync" +qa                                    # installs plugins from lazy-lock.json
-lazygit --print-config-dir                                           # should print ~/.config/lazygit
+lazygit --print-config-dir                                           # ~/.config/lazygit (macOS: ~/Library/Application Support/lazygit)
+git config --show-origin init.defaultBranch                          # should come from shared.gitconfig
 herdr plugin list
 ```
 
@@ -89,11 +92,12 @@ Each public repo of mine has the ruleset `protect-main` on its default branch: n
 | Path | Linked to |
 | --- | --- |
 | `nvim/` | `~/.config/nvim` |
-| `lazygit/` | `~/.config/lazygit` |
+| `lazygit/` | `~/.config/lazygit` (also `~/Library/Application Support/lazygit` on macOS); `<c-g>` in the branches panel deletes local branches whose remote is gone |
+| `git/config` | `~/.config/git/shared.gitconfig`, included from the global git config |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `herdr/plugins.txt` | Herdr plugins to install (not linked) |
 | `herdr/launch.sh` | `~/.local/bin/launch`, opens a Herdr workspace with a Claude pane per prompt, see [herdr.md](herdr.md#launch-claude-prompts-in-a-workspace) |
-| `shell/aliases.sh` | `~/.config/shell/aliases.sh`, sourced once from `~/.bashrc` |
+| `shell/aliases.sh` | `~/.config/shell/aliases.sh`, sourced once from `~/.bashrc` and `~/.zshrc` |
 | `claude/keybindings.json` | `~/.claude/keybindings.json` |
 | `claude/AGENTS.md`, `claude/CLAUDE.md` | `~/.claude/AGENTS.md`, `~/.claude/CLAUDE.md` |
 | `claude/hooks/cricri-guard.sh` | `~/.claude/hooks/cricri-guard.sh`, blocks force pushes, remote ref deletions, pushes combined with other commands, and pushes that fail the pushed repo's `scripts/verify.sh` |

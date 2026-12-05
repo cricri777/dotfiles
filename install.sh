@@ -25,10 +25,13 @@ link() {
 
 link nvim .config/nvim
 link lazygit .config/lazygit
+# lazygit reads ~/Library/Application Support on macOS.
+[ "$(uname -s)" = Darwin ] && link lazygit "Library/Application Support/lazygit"
 # Herdr keeps runtime files (sockets, logs, sessions) in its config dir, so link only the config file.
 link herdr/config.toml .config/herdr/config.toml
 link herdr/launch.sh .local/bin/launch
 link shell/aliases.sh .config/shell/aliases.sh
+link git/config .config/git/shared.gitconfig
 link claude/keybindings.json .claude/keybindings.json
 link claude/AGENTS.md .claude/AGENTS.md
 link claude/CLAUDE.md .claude/CLAUDE.md
@@ -41,14 +44,50 @@ for skill in "$repo"/skills/*/; do
   link "skills/$name" ".gemini/config/skills/$name"
 done
 
-# Source the shared aliases from ~/.bashrc once. Re-running does not add the line twice.
-# shellcheck disable=SC2016 # the line is written literally into ~/.bashrc, so $HOME must not expand here
+# On Omarchy, Neovim follows the system theme through this untracked link, like Omarchy's own config.
+omarchy_theme="$HOME/.local/state/omarchy/current/theme/neovim.lua"
+if [ -f "$omarchy_theme" ]; then
+  ln -sfn "$omarchy_theme" "$repo/nvim/lua/plugins/theme.lua"
+  echo "link    $repo/nvim/lua/plugins/theme.lua -> $omarchy_theme"
+fi
+
+# Source the shared aliases once from ~/.bashrc, and from ~/.zshrc when zsh is used (macOS default).
+# shellcheck disable=SC2016 # the line is written literally into the rc file, so $HOME must not expand here
 source_line='[ -f "$HOME/.config/shell/aliases.sh" ] && . "$HOME/.config/shell/aliases.sh"'
-if ! grep -qF "$source_line" "$HOME/.bashrc" 2>/dev/null; then
-  printf '\n# dotfiles aliases\n%s\n' "$source_line" >> "$HOME/.bashrc"
-  echo "add     $source_line -> $HOME/.bashrc"
+for rc in .bashrc .zshrc; do
+  if [ "$rc" = .zshrc ] && [ ! -f "$HOME/$rc" ] && [ "${SHELL##*/}" != zsh ]; then
+    continue
+  fi
+  if ! grep -qF "$source_line" "$HOME/$rc" 2>/dev/null; then
+    printf '\n# dotfiles aliases\n%s\n' "$source_line" >> "$HOME/$rc"
+    echo "add     $source_line -> $HOME/$rc"
+  else
+    echo "ok      $HOME/$rc already sources aliases"
+  fi
+done
+
+# Include the shared git settings from the global config, which keeps the identity and signing key of this machine.
+# shellcheck disable=SC2088 # git expands the tilde itself
+git_include='~/.config/git/shared.gitconfig'
+if git config --global --get-all include.path | grep -qxF "$git_include"; then
+  echo "ok      global git config includes $git_include"
 else
-  echo "ok      $HOME/.bashrc already sources aliases"
+  git config --global --add include.path "$git_include"
+  echo "add     include.path=$git_include -> global git config"
+fi
+
+if command -v herdr >/dev/null; then
+  installed="$(herdr plugin list 2>/dev/null || true)"
+  while read -r plugin || [ -n "$plugin" ]; do
+    case "$plugin" in '' | '#'*) continue ;; esac
+    if grep -qF "github:$plugin@" <<<"$installed"; then
+      echo "ok      herdr plugin $plugin"
+    elif herdr plugin install -y "$plugin" </dev/null; then
+      echo "install herdr plugin $plugin"
+    else
+      echo "warning: could not install herdr plugin $plugin" >&2
+    fi
+  done <"$repo/herdr/plugins.txt"
 fi
 
 # settings.json also holds machine-specific entries, so merge only the shared keys into it.

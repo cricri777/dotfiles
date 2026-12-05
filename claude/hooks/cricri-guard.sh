@@ -31,7 +31,8 @@ fi
 repo_dir="${BASH_REMATCH[2]:-$cwd}"
 read -ra push_args <<<"${BASH_REMATCH[3]}"
 
-for arg in "${push_args[@]}"; do
+# The guard is run by macOS's bash 3.2, where an empty array is unbound under set -u.
+for arg in ${push_args[@]+"${push_args[@]}"}; do
   case "$arg" in
     --for* | -f | -[!-]*f* | +*) deny "force push is blocked." ;;
     --de* | -d | -[!-]*d* | :*) deny "deleting a remote ref is blocked." ;;

@@ -1,6 +1,14 @@
 return {
   -- Load all theme plugins but don't apply them
   -- This ensures all colorschemes are available for hot-reloading
+  -- Omarchy generates its themes with aether, so keeping it here makes lazy-lock.json the same on every machine.
+  {
+    "omacom/aether.nvim",
+    branch = "v3",
+    name = "aether",
+    lazy = true,
+    priority = 1000,
+  },
   {
     "ribru17/bamboo.nvim",
     lazy = true,

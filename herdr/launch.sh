@@ -45,7 +45,10 @@ create() { herdr workspace create --cwd "$cwd" --label "$name"; }
 # Use the running herdr server when there is one, otherwise start a headless one.
 started=0
 if ! created=$(create 2>/dev/null); then
-  setsid nohup herdr server >"$state/herdr/server.log" 2>&1 &
+  # macOS has no setsid.
+  detach=(nohup)
+  command -v setsid >/dev/null && detach=(setsid nohup)
+  "${detach[@]}" herdr server >"$state/herdr/server.log" 2>&1 &
   started=1
   for _ in $(seq 20); do
     sleep 0.5

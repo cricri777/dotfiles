@@ -1,6 +1,8 @@
-# Shell aliases shared across machines. Sourced from ~/.bashrc by install.sh.
+# Shell aliases shared across machines, for bash and zsh. Sourced from the shell rc file by install.sh.
 # shellcheck shell=bash
-alias n='nvim'
+unalias n 2>/dev/null || true
+# Same as Omarchy's n, so it also works on WSL and macOS: no argument opens the current directory.
+n() { if [ "$#" -eq 0 ]; then command nvim .; else command nvim "$@"; fi; }
 alias lg='lazygit'
 cricri-auto() {
   claude --dangerously-skip-permissions "/cricri --auto $*"

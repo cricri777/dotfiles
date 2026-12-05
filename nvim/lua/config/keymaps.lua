@@ -107,8 +107,11 @@ local function editor_win()
   end
   local best
   for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-    if not is_floating(win) and buftype(win) ~= "terminal"
-      and (not best or vim.api.nvim_win_get_width(win) > vim.api.nvim_win_get_width(best)) then
+    if
+      not is_floating(win)
+      and buftype(win) ~= "terminal"
+      and (not best or vim.api.nvim_win_get_width(win) > vim.api.nvim_win_get_width(best))
+    then
       best = win
     end
   end

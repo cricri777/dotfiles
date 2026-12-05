@@ -1,3 +1,19 @@
 # Needs a Nerd Font in the terminal.
 gui:
   nerdFontsVersion: "3"
+os:
+  # Inside Neovim (<leader>gg), `e` opens the file in that Neovim instead of a nested one.
+  editPreset: nvim-remote
+customCommands:
+  - key: <c-g>
+    context: localBranches
+    description: Delete local branches whose remote branch is gone
+    prompts:
+      - type: confirm
+        title: Prune branches
+        body: Fetch, then force-delete every local branch whose upstream was deleted?
+    command: >-
+      git fetch --prune &&
+      git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads |
+      awk '$2 == "[gone]" {print $1}' | xargs -r git branch -D
+    loadingText: Pruning branches...

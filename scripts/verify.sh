@@ -30,4 +30,10 @@ else
   echo "warning: shellcheck not installed, skipping" >&2
 fi
 
+if command -v stylua >/dev/null; then
+  files '*.lua' | xargs stylua --check --config-path nvim/stylua.toml
+else
+  echo "warning: stylua not installed, skipping" >&2
+fi
+
 echo "verify ok"

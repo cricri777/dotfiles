@@ -8,7 +8,10 @@ Personal configs for nvim, lazygit, herdr, Claude Code (rules, hooks) and Antigr
 | --- | --- |
 | Linux (Omarchy / Arch) | Supported |
 | Windows (WSL) | Supported, clone under `~/` |
+| macOS (bash or zsh) | Should work, not tested yet |
 | Native Windows (PowerShell) | Not supported |
+
+Omarchy-only parts (theme sync, Omarchy shell helpers) are skipped on the other platforms.
 
 ## Quick start
 
