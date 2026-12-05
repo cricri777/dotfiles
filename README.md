@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal configs for nvim, lazygit, herdr, Claude Code (rules, hooks) and Antigravity (hooks), plus the `/cricri` and `/cricri-ui-prototype` skills for both, shared across laptops.
+Personal configs for nvim, lazygit, herdr and Claude Code (rules), plus the `/cricri` and `/cricri-ui-prototype` skills for Claude Code and Antigravity, shared across laptops.
 
 ## Supported platforms
 

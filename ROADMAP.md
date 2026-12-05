@@ -2,7 +2,7 @@
 
 ## Faster cricri verification
 
-A task can run the full verification five times: step 3, after Break, after the KISS review, after the rebase and in the guard hook.
+A task can run the full verification four times: step 3, after Break, after the KISS review and after the rebase.
 
 - [ ] Run Break and the KISS review in parallel on the same diff.
 - [ ] Give Break its own copy of the code, so its tests don't disturb the review.
