@@ -23,6 +23,7 @@ The script symlinks each config into `~/.config`. See the full guide in [docs/in
 
 - [Install, verify and restore](docs/install.md)
 - [Herdr: plugins and keybindings](docs/herdr.md)
+- [cb-lab backup to Backblaze B2](docs/cb-lab-backup.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## License

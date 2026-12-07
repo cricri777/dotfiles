@@ -1,0 +1,9 @@
+[Unit]
+Description=Back up OpenBao and Git repos to Backblaze B2
+Wants=network-online.target
+After=network-online.target openbao.service
+
+[Service]
+Type=oneshot
+Environment=HOME=/root
+ExecStart=/usr/local/sbin/cblab-backup
