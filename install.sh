@@ -25,6 +25,7 @@ link() {
 
 link nvim .config/nvim
 link lazygit .config/lazygit
+link yazi .config/yazi
 # Herdr keeps runtime files (sockets, logs, sessions) in its config dir, so link only the config file.
 link herdr/config.toml .config/herdr/config.toml
 link herdr/launch.sh .local/bin/launch
