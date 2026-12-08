@@ -31,6 +31,7 @@ Interview the human until you share one understanding of the task. Do it in both
 - Test each rule with a concrete edge case scenario that forces a precise answer.
 - When the human says how something works, check the code. Surface any contradiction.
 - The grill ends when the frontier is empty and the human confirms the shared understanding.
+- For a Small task, ask one round at most.
 
 ## Write the domain docs
 
@@ -63,6 +64,7 @@ Write these files in the worktree, so they ship with the change. Create them onl
 ## Write the plan
 
 - Write the plan following 06-unslop.md.
+- Add a Size line: Small when the change should stay under 30 lines or touches only docs and config, otherwise Full.
 - Add a Decisions section with every answer from the grill that is not in the glossary or an ADR. Keep the exact values, orderings and negative requirements the human gave.
 - List the glossary terms and ADRs written during the grill.
 - Add a Verification section. It lists the exact commands, the end-to-end scenario that proves the change works, the tests to add or update, and the doc updates.

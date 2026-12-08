@@ -23,7 +23,9 @@ Run the steps in order. Read each playbook file when its step starts.
 8. Retro: playbook/08-retro.md
 9. Clean up: playbook/09-cleanup.md
 
-Any change made in step 4, 5 or 6 sends you back through step 3.
+Run steps 4 and 5 in parallel, apply their fixes together, then rerun step 3 once. Step 6 reruns step 3 only when it edits a file that the verify entry point checks.
+
+A Small task, as the plan sizes it, skips steps 4 and 5.
 
 ## Modes
 
@@ -37,7 +39,7 @@ When the human asks for a change to the same task:
 
 - Reuse its worktree. If it is gone, create one from the PR or `cricri/<slug>` branch, or from `origin/main` when the task is already there.
 - If the scope changes, update the plan and get it approved again, in both modes.
-- Run steps 2, 3 and 7, then step 9. If the behavior changes, also run steps 4 and 5. Run step 6 on any text you change.
+- Run steps 2, 3 and 7, then step 9. If the behavior changes in a Full task, also run steps 4 and 5. Run step 6 on any text you change.
 
 ## Hard rules
 

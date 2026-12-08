@@ -14,6 +14,6 @@
   - PR: push to the task branch, named as the repo docs ask or `cricri/<slug>`. Open the PR the first time, following the repo's template and 06-unslop.md. When `origin` is not on GitHub, report the branch instead. Never merge the PR.
   - Auto with pending Human checks: never push to `main`. For a push to `main`, push `HEAD:cricri/<slug>` instead. For a PR, start its body with an "Unverified" section that lists the checks. When the human reports that they pass, use the push to `main` above or remove that section.
 - If the push is rejected because `main` moved, fetch, rebase, resolve and verify again. After 3 rejections, interactive mode stops and asks. Auto mode uses the fallback.
-- If the repo has CI, run `gh run watch` on the triggered run. For a PR, run `gh pr checks --watch`. If it is red, fix forward through 03-verify.md. On `main`, you can instead run `git revert`, push, and report.
+- If the repo has CI, wait for the triggered run without printing its progress: `gh run watch <run-id> --exit-status > /dev/null`, or `gh pr checks --watch > /dev/null` for a PR. If it is red, read only `gh run view <run-id> --log-failed | tail -50`, then fix forward through 03-verify.md. On `main`, you can instead run `git revert`, push, and report.
 - Never force-push.
 - Fallback: push `HEAD:cricri/<slug>`, leave `main` untouched, and explain in the report. Auto mode uses this when verification still fails after the budget.
