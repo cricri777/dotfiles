@@ -6,10 +6,10 @@ Install the tools first:
 
 ```bash
 # Arch / Omarchy
-sudo pacman -S neovim lazygit git jq
+sudo pacman -S neovim lazygit yazi git jq
 
 # Debian / Ubuntu / WSL (lazygit may be outdated in apt; see https://github.com/jesseduffield/lazygit#installation)
-sudo apt install neovim git jq
+sudo apt install neovim git jq                 # yazi: see https://yazi-rs.github.io/docs/installation
 ```
 
 - Herdr: see https://herdr.dev.
@@ -24,7 +24,7 @@ git clone https://github.com/cricri777/dotfiles.git ~/git/perso/dotfiles
 
 The script symlinks each config into `~/.config` (Claude Code keybindings go to `~/.claude`, and the shared permission mode and voice settings are merged into `~/.claude/settings.json`). Existing files are moved to `~/.config-backup-<timestamp>` first, so re-running it is safe.
 
-It also adds one line to `~/.bashrc` that sources the shared aliases (`n` = nvim, `lg` = lazygit). Running the script again does not add the line twice.
+It also adds one line to `~/.bashrc` that sources the shared aliases (`n` = nvim, `lg` = lazygit, `y` = yazi). Running the script again does not add the line twice.
 
 Then install the herdr plugins listed in [`herdr/plugins.txt`](../herdr/plugins.txt). Plugins may need `cargo` to build:
 
@@ -37,7 +37,7 @@ For the Herdr plugin and its keybindings, see [herdr.md](herdr.md).
 ## Verify
 
 ```bash
-ls -l ~/.config/nvim ~/.config/lazygit ~/.config/herdr/config.toml   # should point into this repo
+ls -l ~/.config/nvim ~/.config/lazygit ~/.config/yazi ~/.config/herdr/config.toml   # should point into this repo
 nvim --headless "+Lazy! sync" +qa                                    # installs plugins from lazy-lock.json
 lazygit --print-config-dir                                           # should print ~/.config/lazygit
 herdr plugin list
@@ -90,6 +90,7 @@ Each public repo of mine has the ruleset `protect-main` on its default branch: n
 | --- | --- |
 | `nvim/` | `~/.config/nvim` |
 | `lazygit/` | `~/.config/lazygit` |
+| `yazi/` | `~/.config/yazi` |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `herdr/plugins.txt` | Herdr plugins to install (not linked) |
 | `herdr/launch.sh` | `~/.local/bin/launch`, opens a Herdr workspace with a Claude pane per prompt, see [herdr.md](herdr.md#launch-claude-prompts-in-a-workspace) |
