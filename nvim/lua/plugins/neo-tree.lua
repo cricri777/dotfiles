@@ -3,6 +3,8 @@ return {
   opts = {
     -- Git is handled in lazygit.
     enable_git_status = false,
+    -- The highlighted line marks the selection instead of the cursor block.
+    hide_cursor = true,
     window = {
       mappings = {
         ["y"] = {
