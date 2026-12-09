@@ -59,8 +59,10 @@ local groups = {
 -- The current line goes see-through too, leaving its number to mark it. The
 -- file tree marks its selection with that line alone, so it keeps the colour.
 local cursorline = vim.api.nvim_get_hl(0, { name = "CursorLine", link = false })
-if cursorline.bg then
-	vim.api.nvim_set_hl(0, "NeoTreeCursorLine", { bg = cursorline.bg })
+local visual = vim.api.nvim_get_hl(0, { name = "Visual", link = false })
+local tree_bg = visual.bg or cursorline.bg
+if tree_bg then
+	vim.api.nvim_set_hl(0, "NeoTreeCursorLine", { bg = tree_bg, bold = true })
 end
 table.insert(groups, "CursorLine")
 
