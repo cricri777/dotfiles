@@ -2,7 +2,7 @@
 
 Source: https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md
 
-Scope: apply these rules to docs, commit messages, PR text and the final report. Do not apply them to code.
+Scope: apply these rules to all prose you write, including chat replies, docs, commit messages and PR text, in any language. Do not apply them to code.
 
 3. No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
 5. No vague attributions ("experts believe"). Name the source or delete.
