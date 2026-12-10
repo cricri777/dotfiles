@@ -1,2 +1,2 @@
 @AGENTS.md
-@unslop.md
+@~/.claude/unslop.md
