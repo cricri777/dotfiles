@@ -97,4 +97,4 @@ Each public repo of mine has the ruleset `protect-main` on its default branch: n
 | `claude/AGENTS.md`, `claude/CLAUDE.md` | `~/.claude/AGENTS.md`, `~/.claude/CLAUDE.md` |
 | `skills/<name>/` | `~/.claude/skills/<name>` and `~/.gemini/config/skills/<name>`, for example `/cricri [--auto] <task>` |
 | `claude/settings.shared.json` | Missing keys added to `~/.claude/settings.json` with `jq` |
-| `skills/cricri/playbook/06-unslop.md` | `~/.claude/unslop.md`, imported by `CLAUDE.md` for all prose |
+| `skills/cricri/playbook/06-unslop*.md` | `~/.claude/unslop.md`, imported by `CLAUDE.md` for all prose, with US English and Quebec French rules |

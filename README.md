@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal configs for nvim, lazygit, yazi, herdr and Claude Code (rules, including unslop for all prose), plus the `/cricri` skill for Claude Code and Antigravity, shared across laptops.
+Personal configs for nvim, lazygit, yazi, herdr and Claude Code (rules, including unslop for all prose in US English and Quebec French), plus the `/cricri` skill for Claude Code and Antigravity, shared across laptops.
 
 ## Supported platforms
 
