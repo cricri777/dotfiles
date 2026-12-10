@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal configs for nvim, lazygit, yazi, herdr and Claude Code (rules), plus the `/cricri` skill for Claude Code and Antigravity, shared across laptops.
+Personal configs for nvim, lazygit, yazi, herdr and Claude Code (rules, including unslop for all prose), plus the `/cricri` skill for Claude Code and Antigravity, shared across laptops.
 
 ## Supported platforms
 
@@ -18,6 +18,8 @@ git clone https://github.com/cricri777/dotfiles.git ~/git/perso/dotfiles
 ```
 
 The script symlinks each config into `~/.config`. See the full guide in [docs/install.md](docs/install.md).
+
+Existing configs are kept: move one away and rerun the script to replace it with the repo version.
 
 ## Documentation
 

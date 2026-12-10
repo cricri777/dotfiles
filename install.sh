@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Symlink the configs in this repo into $HOME (mostly ~/.config), backing up any existing files.
+# Symlink the configs in this repo into $HOME (mostly ~/.config), keeping any existing files.
 set -euo pipefail
 
 command -v jq >/dev/null || { echo "error: jq is required to merge settings.json" >&2; exit 1; }
@@ -14,9 +14,8 @@ link() {
     return
   fi
   if [ -e "$dest" ] || [ -L "$dest" ]; then
-    mkdir -p "$backup/$(dirname "$2")"
-    mv "$dest" "$backup/$2"
-    echo "backup  $dest -> $backup/$2"
+    echo "skip    $dest (already exists)"
+    return
   fi
   mkdir -p "$(dirname "$dest")"
   ln -s "$src" "$dest"
@@ -33,6 +32,18 @@ link shell/aliases.sh .config/shell/aliases.sh
 link claude/keybindings.json .claude/keybindings.json
 link claude/AGENTS.md .claude/AGENTS.md
 link claude/CLAUDE.md .claude/CLAUDE.md
+link skills/cricri/playbook/06-unslop.md .claude/unslop.md
+
+# An existing CLAUDE.md is kept, so append the imports to it.
+memory="$HOME/.claude/CLAUDE.md"
+if [ "$(readlink "$memory")" != "$repo/claude/CLAUDE.md" ]; then
+  for rules in claude/AGENTS.md skills/cricri/playbook/06-unslop.md; do
+    if ! grep -qxF "@$repo/$rules" "$memory"; then
+      printf '\n@%s\n' "$repo/$rules" >> "$memory"
+      echo "add     @$repo/$rules -> $memory"
+    fi
+  done
+fi
 for skill in "$repo"/skills/*/; do
   name="$(basename "$skill")"
   link "skills/$name" ".claude/skills/$name"
@@ -49,11 +60,11 @@ else
   echo "ok      $HOME/.bashrc already sources aliases"
 fi
 
-# settings.json also holds machine-specific entries, so merge only the shared keys into it.
+# settings.json also holds machine-specific entries, so only add the shared keys it lacks.
 settings="$HOME/.claude/settings.json"
 mkdir -p "$(dirname "$settings")"
 [ -f "$settings" ] || echo '{}' > "$settings"
-if ! jq -s '.[0] * .[1]' "$settings" "$repo/claude/settings.shared.json" > "$settings.tmp"; then
+if ! jq -s '.[1] * .[0]' "$settings" "$repo/claude/settings.shared.json" > "$settings.tmp"; then
   rm -f "$settings.tmp"
   echo "error: could not merge $settings (invalid JSON?)" >&2
   exit 1
