@@ -60,6 +60,18 @@ else
   echo "ok      $HOME/.bashrc already sources aliases"
 fi
 
+# Hyprland runs only on Omarchy here, so add the shared rules just where its config exists.
+hypr="$HOME/.config/hypr/hyprland.lua"
+if [ -f "$hypr" ]; then
+  link hypr/dotfiles.lua .config/hypr/dotfiles.lua
+  if ! grep -qxF 'require("hypr.dotfiles")' "$hypr"; then
+    printf '\nrequire("hypr.dotfiles")\n' >> "$hypr"
+    echo "add     require(\"hypr.dotfiles\") -> $hypr"
+  else
+    echo "ok      $hypr already loads the shared rules"
+  fi
+fi
+
 # settings.json also holds machine-specific entries, so only add the shared keys it lacks.
 settings="$HOME/.claude/settings.json"
 mkdir -p "$(dirname "$settings")"

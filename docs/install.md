@@ -28,6 +28,8 @@ To use the repo version of a skipped file, move it away and run the script again
 
 It also adds one line to `~/.bashrc` that sources the shared aliases (`n` = nvim, `lg` = lazygit, `y` = yazi). Running the script again does not add the line twice.
 
+On Omarchy, it also links the shared Hyprland rules and loads them from `~/.config/hypr/hyprland.lua`.
+
 Then install the herdr plugins listed in [`herdr/plugins.txt`](../herdr/plugins.txt). Plugins may need `cargo` to build:
 
 ```bash
@@ -92,6 +94,7 @@ Each public repo of mine has the ruleset `protect-main` on its default branch: n
 | `herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `herdr/plugins.txt` | Herdr plugins to install (not linked) |
 | `herdr/launch.sh` | `~/.local/bin/launch`, opens a Herdr workspace with a Claude pane per prompt, see [herdr.md](herdr.md#launch-claude-prompts-in-a-workspace) |
+| `hypr/dotfiles.lua` | `~/.config/hypr/dotfiles.lua`, loaded from `hyprland.lua` on Omarchy |
 | `shell/aliases.sh` | `~/.config/shell/aliases.sh`, sourced once from `~/.bashrc` |
 | `claude/keybindings.json` | `~/.claude/keybindings.json` |
 | `claude/AGENTS.md`, `claude/CLAUDE.md` | `~/.claude/AGENTS.md`, `~/.claude/CLAUDE.md` |
