@@ -79,7 +79,7 @@ description = "toggle to last focused tab"
 [ui]
 accent = "blue"
 redraw_on_focus_gained = true
-host_cursor = "drawn"
+host_cursor = "native"
 
 # tmux drew single-line dividers between adjacent panes and no outer frame
 pane_gaps = false
