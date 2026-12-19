@@ -6,3 +6,5 @@ vim.opt.relativenumber = false
 
 -- This setting directs all default "yank" (y) and "put" (p) operations to use the system clipboard (+ register).
 vim.opt.clipboard = "unnamedplus"
+
+require("config.mode_cursor")
