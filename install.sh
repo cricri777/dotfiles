@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
 # Symlink the configs in this repo into $HOME (mostly ~/.config), keeping any existing files.
+# Pass --no-skills to leave out the cricri skills.
 set -euo pipefail
 
 command -v jq >/dev/null || { echo "error: jq is required to merge settings.json" >&2; exit 1; }
+
+install_skills=1
+for arg in "$@"; do
+  case "$arg" in
+    --no-skills) install_skills=0 ;;
+    *) echo "usage: $0 [--no-skills]" >&2; exit 1 ;;
+  esac
+done
 
 repo="$(cd "$(dirname "$0")" && pwd)"
 backup="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"
@@ -44,11 +53,13 @@ if [ "$(readlink "$memory")" != "$repo/claude/CLAUDE.md" ]; then
     fi
   done
 fi
-for skill in "$repo"/skills/*/; do
-  name="$(basename "$skill")"
-  link "skills/$name" ".claude/skills/$name"
-  link "skills/$name" ".gemini/config/skills/$name"
-done
+if [ "$install_skills" = 1 ]; then
+  for skill in "$repo"/skills/*/; do
+    name="$(basename "$skill")"
+    link "skills/$name" ".claude/skills/$name"
+    link "skills/$name" ".gemini/config/skills/$name"
+  done
+fi
 
 # Source the shared aliases from ~/.bashrc once. Re-running does not add the line twice.
 # shellcheck disable=SC2016 # the line is written literally into ~/.bashrc, so $HOME must not expand here
