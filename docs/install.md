@@ -24,6 +24,8 @@ git clone https://github.com/cricri777/dotfiles.git ~/git/perso/dotfiles
 
 The script symlinks each config into `~/.config` (Claude Code keybindings go to `~/.claude`, and the shared permission mode and voice settings are added to `~/.claude/settings.json` when missing). Existing files and values are kept, except that an existing `~/.claude/CLAUDE.md` gets two import lines appended.
 
+The cricri skills are left out unless you run `install.sh --all`.
+
 To use the repo version of a skipped file, move it away and run the script again.
 
 It also adds one line to `~/.bashrc` that sources the shared aliases (`n` = nvim, `lg` = lazygit, `y` = yazi). Running the script again does not add the line twice.
@@ -98,6 +100,6 @@ Each public repo of mine has the ruleset `protect-main` on its default branch: n
 | `shell/aliases.sh` | `~/.config/shell/aliases.sh`, sourced once from `~/.bashrc` |
 | `claude/keybindings.json` | `~/.claude/keybindings.json` |
 | `claude/AGENTS.md`, `claude/CLAUDE.md` | `~/.claude/AGENTS.md`, `~/.claude/CLAUDE.md` |
-| `skills/<name>/` | `~/.claude/skills/<name>` and `~/.gemini/config/skills/<name>`, for example `/cricri [--auto] <task>` |
+| `skills/<name>/` | `~/.claude/skills/<name>` and `~/.gemini/config/skills/<name>`, for example `/cricri [--auto] <task>`, with `--all` only |
 | `claude/settings.shared.json` | Missing keys added to `~/.claude/settings.json` with `jq` |
 | `skills/cricri/playbook/06-unslop*.md` | `~/.claude/unslop.md`, imported by `CLAUDE.md` for all prose, with US English and Quebec French rules |
