@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Symlink the configs in this repo into $HOME (mostly ~/.config), keeping any existing files.
-# Pass --no-skills to leave out the cricri skills.
+# Pass --all to also install the cricri skills.
 set -euo pipefail
 
 command -v jq >/dev/null || { echo "error: jq is required to merge settings.json" >&2; exit 1; }
 
-install_skills=1
+install_skills=0
 for arg in "$@"; do
   case "$arg" in
-    --no-skills) install_skills=0 ;;
-    *) echo "usage: $0 [--no-skills]" >&2; exit 1 ;;
+    --all) install_skills=1 ;;
+    *) echo "usage: $0 [--all]" >&2; exit 1 ;;
   esac
 done
 

@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal configs for nvim, lazygit, yazi, herdr, Hyprland and Claude Code (rules, including unslop for all prose in US English and Quebec French), plus the `/cricri` skill for Claude Code and Antigravity, shared across laptops.
+Personal configs for nvim, lazygit, yazi, herdr, Hyprland and Claude Code (rules, including unslop for all prose in US English and Quebec French), plus an optional `/cricri` skill for Claude Code and Antigravity, shared across laptops.
 
 ## Supported platforms
 
@@ -19,7 +19,7 @@ git clone https://github.com/cricri777/dotfiles.git ~/git/perso/dotfiles
 
 The script symlinks each config into `~/.config`. See the full guide in [docs/install.md](docs/install.md).
 
-Run `install.sh --no-skills` to leave out the cricri skills.
+The cricri skills are left out by default, so run `install.sh --all` to install everything.
 
 Existing configs are kept: move one away and rerun the script to replace it with the repo version.
 
